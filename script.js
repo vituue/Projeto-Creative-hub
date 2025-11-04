@@ -104,3 +104,23 @@ document.addEventListener('DOMContentLoaded', ()=>{
     }
   });
 });
+
+const themeButton = document.getElementById("theme-toggle");
+let mode = 0; // 0 = normal, 1 = dark, 2 = alto contraste
+
+themeButton.addEventListener("click", () => {
+  const body = document.body;
+  body.classList.remove("dark-mode", "high-contrast");
+
+  mode = (mode + 1) % 3; // alterna entre os três modos
+
+  if (mode === 1) {
+    body.classList.add("dark-mode");
+    themeButton.textContent = "☀️ Modo Claro";
+  } else if (mode === 2) {
+    body.classList.add("high-contrast");
+    themeButton.textContent = "⚡ Contraste Alto";
+  } else {
+    themeButton.textContent = "🌙 Modo Escuro";
+  }
+});
